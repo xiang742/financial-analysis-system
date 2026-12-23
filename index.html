@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目财务分析系统</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>项目财务分析系统</h1>
+    <span class="sub">工程经济评价 · 13 张报表 · 本地离线可用</span>
+  </div>
+  <div class="top-actions">
+    <span id="save-state" class="save-state"></span>
+    <button id="btn-restore" type="button" class="btn">恢复示例</button>
+    <button id="btn-export" type="button" class="btn primary">导出 xlsx</button>
+  </div>
+</header>
+<div id="error-banner" class="error-banner" hidden></div>
+<div class="layout">
+  <aside class="params" id="params" aria-label="参数输入"></aside>
+  <main class="main" id="main">
+    <div id="stale" class="stale-banner" hidden>结果已失效：请先修正左侧标红的输入项，修正后将自动重算。</div>
+    <section class="card">
+      <h2>评价摘要</h2>
+      <div id="verdict"></div>
+      <div id="kpi-grid" class="kpi-grid"></div>
+      <div id="extra-kpis" class="extra-kpis"></div>
+    </section>
+    <section class="card">
+      <h2>年度净现金流量（全部投资 · 所得税后）</h2>
+      <div id="chart-cf" class="chart" role="figure" aria-label="年度净现金流量图"></div>
+    </section>
+    <section class="card">
+      <h2>单因素敏感性分析</h2>
+      <div class="sens-controls">
+        <label class="sens-field">因素
+          <select id="sens-factor" aria-label="敏感性因素"></select>
+        </label>
+        <label class="sens-field">变动幅度
+          <input type="range" id="sens-slider" min="-20" max="20" step="1" value="0" aria-label="因素变动幅度（正负 20%）">
+          <output id="sens-slider-val">0%</output>
+        </label>
+      </div>
+      <div id="sens-readout" class="sens-readout" aria-live="polite"></div>
+      <div id="chart-sens" class="chart" role="figure" aria-label="敏感性分析折线图"></div>
+      <div id="sens-table"></div>
+    </section>
+    <section class="card">
+      <h2>财务报表（13 张 + 汇总表）</h2>
+      <nav id="tabs" class="tabs" aria-label="报表页签"></nav>
+      <div id="table-panel" class="table-panel"></div>
+    </section>
+    <footer class="foot">口径与规则见各表下方注释及《开发方案.md》；输入自动保存在本机浏览器，不上传任何数据。</footer>
+  </main>
+</div>
+<script src="assets/model.js"></script>
+<script src="assets/preset.js"></script>
+<script src="assets/xlsx.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
